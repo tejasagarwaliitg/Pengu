@@ -15,3 +15,9 @@ Press **Control + Option + Command + P** to hide Pengu or start a silent five-mi
 With Xcode Command Line Tools installed, run `sh build.sh` for the standard version or `sh build.sh Slim.swift` for the slower rhythm. Then run `open Pengu.app`.
 
 The builds are locally signed. If macOS blocks a downloaded app, build it from source.
+
+## Run on Windows 10 or 11
+
+Download [Windows.exe](https://github.com/tejasagarwaliitg/Pengu/releases/download/windows-v1/Windows.exe) to install Pengu for your account. The installer is unsigned and requires .NET Framework 4.8. Press **Ctrl + Alt + Shift + P** to show or hide Pengu. Switch between standard and Slim breathing in the menu.
+
+See the [Windows guide](Windows.md) for build and removal instructions.
