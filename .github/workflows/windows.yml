@@ -18,4 +18,4 @@ jobs:
       - name: Publish updated installer
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create windows-v2 Windows.exe --target "$env:GITHUB_SHA" --title "Pengu for Windows v2" --notes "Unified breathing menu, session summary, practice and contest timers, and a visible companion after ending sessions. Unsigned per-user installer; see Windows.md."
+        run: gh release create windows-v3 Windows.exe --target "$env:GITHUB_SHA" --title "Pengu for Windows v3" --notes "Keep the belly button golden at all times. All previous session and breathing controls are unchanged."
