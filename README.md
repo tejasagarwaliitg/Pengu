@@ -2,22 +2,31 @@
 
 ![Pengu](Pengu.png)
 
-A macOS companion for competitive programming practice. Drag Pengu anywhere and click to restart the inhale and open the menu. Choose **WA**, **TLE** or **Stuck** for a three-step checklist that stays visible for 20 seconds.
+A lightweight offline companion for competitive programming practice. Start a Practice or Contest session to time each problem, record verdicts, and track attempts. Pengu does not monitor your screen, keyboard or Codeforces submissions.
 
-## Run on Apple silicon
+## macOS (Apple silicon)
 
-Download [Pengu.zip](Pengu.zip) for five seconds in and five seconds out, or [Pengu-Slim.zip](Pengu-Slim.zip) for six seconds in and seven seconds out. Unzip and open Pengu.app. Run one version at a time.
+Download [Pengu.zip](Pengu.zip), unzip it and open Pengu.app. Both breathing rhythms now live in one app. Previous Pengu-Slim users can choose Slow from the Breathing Pattern submenu.
 
-Press **Control + Option + Command + P** to hide Pengu or start a silent five-minute warm-up. Timed encouragement is off by default. Pengu works offline and does not monitor submissions or screen activity.
+Press **Control + Option + Command + P** to hide Pengu or start a silent five-minute warm-up. Click or right-click Pengu to open the menu, or drag her to move her.
+
+## Controls
+
+The menu is divided into four groups:
+- **Session actions:** Start Practice, Start Contest, End Session, Restart Timer, Stuck, Switch Problem, and verdict controls. The green play button starts a question. Practice supports pause/resume; in Contest, AC automatically starts the next problem.
+- **Session Summary:** inspect elapsed times and attempts, or resume unfinished problems.
+- **Breathing Pattern:** Standard (5 seconds in / 5 seconds out) or Slow (6 seconds in / 7 seconds out), with no holds.
+- **Encouragement and settings:** timed encouragement is on by default during sessions. Use Focus to mute it, Select Time to choose an interval, and Timer Visibility for Always on, Appear on hover, or Hidden. Optional problem reminders appear at elapsed milestones. End Practice or End Contest removes the timer and verdict controls, but leaves Pengu visible. Hide and stop or the keyboard shortcut hides her separately.
+
+WA, TLE and Stuck offer three-step checklists. Selecting a menu action restarts the inhale.
 
 ## Build from source
 
-With Xcode Command Line Tools installed, run `sh build.sh` for the standard version or `sh build.sh Slim.swift` for the slower rhythm. Then run `open Pengu.app`.
+With Xcode Command Line Tools installed, run `sh build.sh`, then `open Pengu.app`.
+The macOS builds are locally signed. If macOS blocks the downloaded app, build it from source.
 
-The builds are locally signed. If macOS blocks a downloaded app, build it from source.
+## Windows 10 or 11
 
-## Run on Windows 10 or 11
+See [Windows.md](Windows.md) for building the current Windows source and installing it. The installer is unsigned and requires .NET Framework 4.8. Press **Ctrl + Alt + Shift + P** to toggle Pengu.
 
-Download [Windows.exe](https://github.com/tejasagarwaliitg/Pengu/releases/download/windows-v1/Windows.exe) to install Pengu for your account. The installer is unsigned and requires .NET Framework 4.8. Press **Ctrl + Alt + Shift + P** to show or hide Pengu. Switch between standard and Slim breathing in the menu.
-
-See the [Windows guide](Windows.md) for build and removal instructions.
+The [release page](https://github.com/tejasagarwaliitg/Pengu/releases) contains Windows installer downloads; older releases predate the unified menu.
