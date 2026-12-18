@@ -2,6 +2,7 @@ name: Windows installer
 on:
   push:
     paths: [".github/workflows/windows.yml"]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -14,7 +15,7 @@ jobs:
           persist-credentials: false
       - name: Compile and test installer
         run: ./Build.ps1
-      - name: Attach installer to private release
+      - name: Publish updated installer
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create windows-v1 Windows.exe --target "$env:GITHUB_SHA" --title "Pengu for Windows" --notes "Unsigned per-user installer for Windows 10 and 11. See Windows.md for controls and removal instructions."
+        run: gh release create windows-v2 Windows.exe --target "$env:GITHUB_SHA" --title "Pengu for Windows v2" --notes "Unified breathing menu, session summary, practice and contest timers, and a visible companion after ending sessions. Unsigned per-user installer; see Windows.md."
