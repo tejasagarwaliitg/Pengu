@@ -9,7 +9,22 @@ using System.Reflection;
 class Pengu : Form {
     [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr h,int id,uint mods,uint key);
     [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr h,int id);
-    readonly Image sprite = Image.FromStream(Assembly.GetExecutingAssembly().GetManifestResourceStream("Pengu.png"));
+    readonly Image sprite = LoadSprite();
+    static Image LoadSprite(){
+        using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Pengu.png"))
+        using(var original=Image.FromStream(stream)){
+            var image=new Bitmap(original);
+            // Keep the belly button gold, preserving its original antialiased edges.
+            for(int y=140;y<169;y++) for(int x=95;x<121;x++){
+                Color p=image.GetPixel(x,y);
+                if(p.A!=255 || p.R!=p.G || p.G!=p.B || p.R<170 || p.R==255) continue;
+                double coverage=(255-p.R)/85.0;
+                image.SetPixel(x,y,Color.FromArgb(255,255,
+                    (int)Math.Round(255-89*coverage),(int)Math.Round(255-214*coverage)));
+            }
+            return image;
+        }
+    }
     readonly Stopwatch clock = Stopwatch.StartNew();
     readonly ContextMenuStrip menu = new ContextMenuStrip();
     readonly NotifyIcon tray = new NotifyIcon();

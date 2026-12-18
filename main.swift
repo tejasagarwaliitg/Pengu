@@ -463,7 +463,7 @@ final class Bird:NSView, NSMenuDelegate {
         pill(62,46+lift,9,16,mint)
         NSGraphicsContext.restoreGraphicsState()
         let radius = 4.0
-        oval(54-radius,44+0.62*lift-radius,2*radius,2*radius,running ? (quiet ? gold:mint):.lightGray)
+        oval(54-radius,44+0.62*lift-radius,2*radius,2*radius,gold)
         NSGraphicsContext.restoreGraphicsState()
         showClock()
         if running {
